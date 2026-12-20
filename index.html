@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#12323e"><title>滨江漫游 · 第一人称校园探索游戏</title>
 <meta name="description" content="从图书馆南广场出发，在南京农业大学滨江校区的三维场景中步行或驾驶，寻找八枚金色麦穗。非官方校园探索游戏，支持电脑和手机。">
 <link rel="preload" id="entry" href="data/entry-cd3a961b3f7cf7cf.bin" as="fetch" crossorigin="anonymous" fetchpriority="high">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="static/a078f271d074cb50.css"></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="static/7ece11568af58135.css"></head>
 <body>
 <canvas id="world" aria-label="第一人称校园探索"></canvas>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -24,7 +24,7 @@
 <button id="mini" aria-label="打开校园地图"><canvas id="radar" width="384" height="384"></canvas><b><svg><use href="#pin"/></svg><span id="zone"></span></b></button>
 <div id="tips"></div><div id="controls">
 <div id="drivePanel" hidden>
-  <div id="speed"><span id="gear">P</span><b>0</b> km/h</div>
+  <div id="speed"><span id="gear">P</span><b>0</b> km/h<button id="horn" hidden aria-label="鸣笛" title="鸣笛 (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h5l8-5v16l-8-5H3zM19 8q4 4 0 8M6 15l2 5"/></svg></button></div>
   <div id="parking"><span id="front">前方</span><span id="rear">车后</span></div>
 </div>
 <button id="action"><svg><use href="#auto"/></svg><span>上车</span><kbd>F</kbd></button>
@@ -56,6 +56,11 @@
 <p>行驶时可通过后视镜观察后方。停车提示按当前转向估算前后可移动距离，接近障碍时会变色。</p>
 <button id="resume">继续探索</button>
 <div class="quickSettings"><button id="photoKey">校园取景</button><button id="soundKey" aria-pressed="false">游戏音效 · 关</button></div>
+<div id="soundMix" hidden>
+  <label>校园环境<input id="natureLevel" type="range" min="0" max="100" value="65"><output id="natureValue" for="natureLevel">65%</output></label>
+  <label>动作与车辆<input id="effectsLevel" type="range" min="0" max="100" value="75"><output id="effectsValue" for="effectsLevel">75%</output></label>
+  <small>驾驶时按 H 或轻触车速旁的喇叭鸣笛。</small>
+</div>
 <button id="home">回到图书馆 · 车辆归位</button><button id="restart">重新收集麦穗</button>
 <details id="about"><summary>作品说明与制作工具</summary>
 <p>本游戏以南京农业大学滨江校区为原型，采用 Blender 与 Three.js 制作。校园外景为近似还原，车辆和收集任务为虚构内容。请遵守现实中的校园管理规定。</p>
@@ -82,5 +87,5 @@
 <div id="loader"><svg><use href="#grain"/></svg><b>滨江漫游</b>
 <progress max="100" value="0" aria-label="校园载入进度"></progress><span role="status">正在载入校园与碰撞数据…</span>
 <button hidden onclick="location.reload()">重新载入</button></div>
-<script type="module" src="static/4507f596c0145b65.js"></script></body></html>
+<script type="module" src="static/90e3f01dc3df55e2.js"></script></body></html>
 
