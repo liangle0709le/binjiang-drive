@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#12323e"><title>滨江漫游 · 第一人称校园探索游戏</title>
 <meta name="description" content="从图书馆南广场出发，在南京农业大学滨江校区的三维场景中步行或驾驶，寻找八枚金色麦穗。非官方校园探索游戏，支持电脑和手机。">
 <link rel="preload" id="entry" href="data/entry-cd3a961b3f7cf7cf.bin" as="fetch" crossorigin="anonymous" fetchpriority="high">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="static/f2282df151af099d.css"></head>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="static/16db0d6314db5de7.css"></head>
 <body>
 <canvas id="world" aria-label="第一人称校园探索"></canvas>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -32,19 +32,53 @@
 <div id="joy"><i></i></div>
 </div>
 <dialog id="menu"><div class="top"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
-<section id="atlas"><canvas id="large" width="1000" height="1000"></canvas><div id="legend">黄色为待收集麦穗 · 蓝色为车辆 · 虚线为校界</div><div id="list"></div></section>
+<section id="atlas">
+  <div class="mapArea">
+    <div class="mapSheet"><canvas id="large" width="1200" height="1200" aria-label="校园全图，双指或滚轮缩放，拖动平移，轻点标记"></canvas>
+      <div class="mapTools"><button id="locate" aria-label="查看角色附近" title="查看角色附近"><svg><use href="#pin"/></svg></button>
+        <button id="zoomIn" aria-label="放大地图">+</button><button id="zoomOut" aria-label="缩小地图">−</button><button id="fitMap">全图</button>
+      </div>
+    </div>
+    <div id="legend"><i></i>麦穗 <i></i>车辆 <i></i>已收集 <i></i>校界</div>
+  </div>
+  <div class="mapSide">
+    <div id="mapTabs"><button id="showQuests">拾穗之旅</button><button id="showPlaces">找地点</button></div>
+    <div id="questView"><div id="list"></div></div>
+    <div id="placeView" hidden>
+      <input id="placeInput" type="search" placeholder="搜索楼宇、学院或校门" aria-label="搜索校园地点" autocomplete="off" maxlength="32">
+      <div id="results"></div>
+    </div>
+    <div id="pinInfo"><span>轻点地图标记地点，双指或滚轮缩放。</span><button id="clearPin" hidden>清除标记</button></div>
+  </div>
+</section>
 <section id="settings"><p>自由探索南京农业大学滨江校区，靠近金色麦穗，点亮八处地标。进度保存在此浏览器。</p>
-<div id="help">WASD 移动或驾驶，Shift 疾跑，空格刹车，停稳后按 F 上下车。移动鼠标环视，点击画面锁定鼠标，Esc 释放。R 回正，M 查看地图，P 暂停。</div>
+<div id="help">WASD 移动或驾驶，Shift 疾跑，空格刹车，停稳后按 F 上下车。移动鼠标环视，点击画面锁定鼠标，Esc 释放。R 回正，M 查看地图，C 拍照，P 暂停。</div>
 <p>行驶时可通过后视镜观察后方。停车提示按当前转向估算前后可移动距离，接近障碍时会变色。</p>
-<button id="resume">继续探索</button><button id="home">回到图书馆 · 车辆归位</button><button id="restart">重新收集麦穗</button>
+<button id="resume">继续探索</button><button id="photoKey">校园取景</button><button id="home">回到图书馆 · 车辆归位</button><button id="restart">重新收集麦穗</button>
 <details id="about"><summary>作品说明与制作工具</summary>
 <p>本游戏以南京农业大学滨江校区为原型，采用 Blender 与 Three.js 制作。校园外景为近似还原，车辆和收集任务为虚构内容。请遵守现实中的校园管理规定。</p>
 <p>使用 OpenAI Codex 辅助编写游戏代码、建模脚本和界面文案，进行交互测试与修订。游戏无需定位，进度仅保存在本机浏览器中。</p>
 <a href="./THREE-LICENSE.txt" target="_blank" rel="noopener">Three.js 开源许可</a></details>
 </section></dialog>
+<div id="photo" hidden>
+  <div id="thirds" hidden></div>
+  <div class="photoTop"><button id="exitPhoto">‹ 返回探索</button>
+    <b id="photoStatus"></b>
+    <button id="gridKey" aria-pressed="false" aria-label="构图辅助线"><svg viewBox="0 0 24 24"><path d="M8 2v20M16 2v20M2 8h20M2 16h20"/></svg></button>
+  </div>
+  <div class="photoBottom">
+    <div id="lenses"><button data-factor="1">1×</button><button data-factor="1.5">1.5×</button><button data-factor="2">2×</button></div>
+    <button id="shutter" aria-label="拍照"></button>
+  </div>
+</div>
+<dialog id="print">
+  <img id="shot" alt="游戏内第一人称取景预览">
+  <div><button id="again">继续取景</button><a id="savePhoto" download>保存照片</a></div>
+  <p>照片只保存在本机。如果浏览器没有下载，请长按图片保存。</p>
+</dialog>
 <input id="green" type="checkbox" checked hidden>
 <div id="loader"><svg><use href="#grain"/></svg><b>滨江漫游</b>
 <progress max="100" value="0" aria-label="校园载入进度"></progress><span role="status">正在载入校园与碰撞数据…</span>
 <button hidden onclick="location.reload()">重新载入</button></div>
-<script type="module" src="static/b53caa03e434b082.js"></script></body></html>
+<script type="module" src="static/9b940c60e0c493d2.js"></script></body></html>
 
